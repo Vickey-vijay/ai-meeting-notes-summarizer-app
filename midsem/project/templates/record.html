@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Record{% endblock %}
+{% block content %}
+<h1>Record a meeting</h1>
+<ol class="steps">
+  <li>Press <strong>Start</strong>. The browser asks what to share.</li>
+  <li>Pick the screen, window or tab of the meeting and tick <strong>Share system audio</strong>.</li>
+  <li>Press <strong>Stop</strong> when the meeting ends. The notes are made automatically.</li>
+</ol>
+<p class="note">System audio works in Chrome or Edge on Windows. If it is missing, the recording has only your microphone.</p>
+<div id="panel">
+  <p class="timer" id="timer">00:00</p>
+  <p id="msg" class="msg" role="status"></p>
+  <button id="start" class="primary">Start</button>
+  <button id="stop" class="primary" hidden>Stop</button>
+  <button id="cancel" hidden>Cancel</button>
+</div>
+<script src="{{ url_for('static', filename='record.js') }}"></script>
+{% endblock %}

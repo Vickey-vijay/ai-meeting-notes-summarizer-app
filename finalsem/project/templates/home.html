@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Turn a meeting into minutes</h1>
+<p class="lede">Record a meeting, or upload a recording or a transcript. You get a summary, decisions and action items with owner and deadline. Everything runs on this computer.</p>
+<ol class="actions">
+  <li><a href="{{ url_for('record_page') }}"><strong>Record</strong><span>Capture a screen, window or tab with its sound and your microphone.</span></a></li>
+  <li><a href="{{ url_for('upload_page') }}"><strong>Upload</strong><span>A video or audio recording, or a vtt, srt or txt transcript.</span></a></li>
+  <li><a href="{{ url_for('history_page') }}"><strong>History</strong><span>Open, export or delete past meetings.</span></a></li>
+</ol>
+<p class="note" id="system">{{ system_note }}</p>
+<p class="msg error" id="health" role="alert"></p>
+<script>
+fetch("/api/health").then(r => r.json()).then(h => {
+  const el = document.getElementById("health");
+  if (!h.running) el.textContent = "Ollama is not running. Start Ollama from the Start menu before you process a meeting.";
+  else if (!h.model_ready) el.textContent = "The model " + h.model + " is not downloaded yet. Run setup.bat again.";
+}).catch(() => {});
+</script>
+{% endblock %}

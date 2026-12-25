@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Upload{% endblock %}
+{% block content %}
+<h1>Upload a file</h1>
+<p>{{ type_help }} The size limit is {{ limit }} MB.</p>
+<div id="drop" class="drop" tabindex="0">
+  <p>Drag a file here, or <label for="file" class="link">browse for it</label>.</p>
+  <input type="file" id="file" hidden>
+</div>
+<p id="msg" class="msg" role="status"></p>
+<script src="{{ url_for('static', filename='upload.js') }}"></script>
+{% endblock %}

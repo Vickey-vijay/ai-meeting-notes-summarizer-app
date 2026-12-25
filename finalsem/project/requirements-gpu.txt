@@ -1,0 +1,3 @@
+# Only needed to run the speech model on an NVIDIA graphics card. setup.bat installs these when it finds one.
+nvidia-cublas-cu12
+nvidia-cudnn-cu12==9.*

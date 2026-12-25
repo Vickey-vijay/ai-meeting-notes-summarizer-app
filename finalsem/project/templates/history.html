@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}History{% endblock %}
+{% block content %}
+<h1>History</h1>
+{% if not meetings %}
+<p>No meetings yet. <a href="{{ url_for('record_page') }}">Record</a> or <a href="{{ url_for('upload_page') }}">upload</a> one.</p>
+{% else %}
+<table class="list">
+  <thead><tr><th>Date</th><th>Title</th><th>Status</th><th></th></tr></thead>
+  <tbody>
+  {% for m in meetings %}
+  <tr data-id="{{ m.id }}">
+    <td>{{ m.created_at.replace('T', ' ') }}</td>
+    <td><a href="{{ url_for('meeting_page', meeting_id=m.id) }}">{{ m.title }}</a></td>
+    <td class="status status-{{ m.status }}">{{ m.status|capitalize }}</td>
+    <td><button class="del" data-id="{{ m.id }}">Delete</button></td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+<script src="{{ url_for('static', filename='history.js') }}"></script>
+{% endblock %}

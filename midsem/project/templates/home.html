@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Turn a meeting into minutes</h1>
+<p class="lede">Record a meeting, or upload a recording or a transcript. You get a summary, decisions and action items with owner and deadline.</p>
+<ol class="actions">
+  <li><a href="{{ url_for('record_page') }}"><strong>Record</strong><span>Capture a screen, window or tab with its sound and your microphone.</span></a></li>
+  <li><a href="{{ url_for('upload_page') }}"><strong>Upload</strong><span>A video or audio recording, or a vtt, srt or txt transcript.</span></a></li>
+  <li><a href="{{ url_for('history_page') }}"><strong>History</strong><span>Open, export or delete past meetings.</span></a></li>
+</ol>
+{% endblock %}

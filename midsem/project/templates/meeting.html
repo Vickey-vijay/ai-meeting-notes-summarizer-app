@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}{{ m.title }}{% endblock %}
+{% block content %}
+<h1 id="title">{{ m.title }}</h1>
+<p class="meta">{{ m.created_at.replace('T', ' ') }} · {{ {'record': 'Recorded in the app', 'upload_media': 'Uploaded recording', 'upload_transcript': 'Uploaded transcript'}[m.source] }}</p>
+
+<section id="progress" data-id="{{ m.id }}" data-status="{{ m.status }}" {% if m.status == 'done' %}hidden{% endif %}>
+  <ol class="stages">
+    <li data-stage="uploading">Uploading</li>
+    <li data-stage="transcribing">Transcribing</li>
+    <li data-stage="summarizing">Summarizing</li>
+    <li data-stage="done">Done</li>
+  </ol>
+  <p id="error" class="msg error" role="alert">{{ m.error or '' }}</p>
+  <button id="retry" class="primary" {% if m.status != 'failed' %}hidden{% endif %}>Retry</button>
+</section>
+
+{% if m.status == 'done' and m.notes %}
+<div class="export">
+  <a class="btn" href="{{ url_for('export', meeting_id=m.id, fmt='pdf') }}">Export PDF</a>
+  <a class="btn" href="{{ url_for('export', meeting_id=m.id, fmt='docx') }}">Export Word</a>
+  {% if m.file_path %}<a class="btn" href="{{ url_for('recording', meeting_id=m.id) }}">Download original file</a>{% endif %}
+</div>
+<div class="tabs" role="tablist">
+  <button role="tab" data-tab="summary" class="on">Summary</button>
+  <button role="tab" data-tab="decisions">Decisions</button>
+  <button role="tab" data-tab="actions">Action items</button>
+  <button role="tab" data-tab="transcript">Transcript</button>
+</div>
+<section id="tab-summary" class="tab">
+  <p class="serif">{{ m.notes.summary }}</p>
+  <h2>Key points</h2>
+  <ol class="serif">{% for k in m.notes.key_points %}<li>{{ k }}</li>{% else %}<li>None.</li>{% endfor %}</ol>
+</section>
+<section id="tab-decisions" class="tab" hidden>
+  <ol class="serif">{% for d in m.notes.decisions %}<li>{{ d }}</li>{% else %}<li>No decision was stated.</li>{% endfor %}</ol>
+</section>
+<section id="tab-actions" class="tab" hidden>
+  {% if m.notes.action_items %}
+  <table class="list"><thead><tr><th>Task</th><th>Owner</th><th>Deadline</th></tr></thead><tbody>
+    {% for a in m.notes.action_items %}<tr><td>{{ a.task }}</td><td>{{ a.owner }}</td><td>{{ a.deadline }}</td></tr>{% endfor %}
+  </tbody></table>
+  {% else %}<p>No action item was stated.</p>{% endif %}
+</section>
+<section id="tab-transcript" class="tab" hidden>
+  <p class="serif pre">{{ m.transcript }}</p>
+</section>
+{% endif %}
+<script src="{{ url_for('static', filename='meeting.js') }}"></script>
+{% endblock %}
